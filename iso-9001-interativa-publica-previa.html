@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>ISO 9001 Interativa — a norma em linguagem simples</title>
+<meta name="description" content="Os capítulos 4 a 10 da ISO 9001 explicados em linguagem simples, com exemplos do dia a dia, por David Vieira do Amorim." />
+<meta property="og:title" content="ISO 9001 Interativa — a norma em linguagem simples" />
+<meta property="og:description" content="Toque em um capítulo e entenda o que a ISO 9001 pede, sem juridiquês e sem reproduzir o texto oficial da norma." />
+<meta property="og:type" content="website" />
+<meta name="author" content="David Vieira do Amorim" />
+<style>
+  /* Identidade dos documentos do David, no modelo do CV interativo:
+     fundo quase preto, cartões em cinza escuro, letra branca e ícones
+     em círculos claros. A home é limpa: título e ícones em fileiras. */
+  :root{
+    color-scheme:dark;
+    --bg:#0a0a0b;
+    --panel:#151515;
+    --card:#202020;
+    --card-hover:#262626;
+    --card-open:#232320;
+    --line:#383838;
+    --line-strong:#5c574f;
+    --ink:#f7f4ee;
+    --texto:#e9e4da;
+    --muted:#b9b3aa;
+    --faint:#98928a;
+    --icon-bg:#f4f0e8;
+    --icon-ink:#171717;
+    --code-bg:#f4f0e8;
+    --code-ink:#171717;
+    --safe-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    line-height:1.55;
+  }
+  button{font:inherit}
+  button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  [hidden]{display:none!important}
+
+  .wrap{max-width:880px;margin:0 auto;padding:14px 14px calc(14px + var(--safe-bottom))}
+  .painel{
+    min-height:calc(100dvh - 28px - var(--safe-bottom));
+    display:flex;flex-direction:column;
+    background:var(--panel);border:1px solid var(--line);border-radius:30px;
+    padding:clamp(22px,4vw,40px);
+  }
+
+  /* ---- home: só título e ícones em fileiras, como no CV ---- */
+  .home{flex:1;display:flex;flex-direction:column}
+  .home-head{text-align:center;padding:2px 8px 24px}
+  h1{
+    margin:0;font-size:clamp(42px,8vw,64px);line-height:1.02;
+    letter-spacing:.01em;text-transform:uppercase;
+  }
+  h1 span{
+    display:block;margin-top:6px;color:var(--muted);
+    font-size:.42em;font-weight:400;letter-spacing:.34em;text-indent:.34em;
+  }
+  .home-head p{margin:16px 0 0;color:var(--muted);font-size:17px}
+
+  .cap-grid{
+    flex:1;display:grid;gap:14px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .cap-card{
+    appearance:none;border:1px solid var(--line);background:var(--card);
+    border-radius:24px;padding:22px 16px 18px;min-height:158px;cursor:pointer;
+    color:var(--ink);text-align:center;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    transition:background .15s,border-color .15s,transform .15s;
+  }
+  .cap-card:hover{background:var(--card-hover);border-color:var(--line-strong)}
+  .cap-card:active{transform:scale(.985)}
+  .cap-card:last-child{
+    grid-column:1/-1;flex-direction:row;justify-content:flex-start;
+    text-align:left;min-height:132px;padding-left:clamp(24px,5vw,44px);
+  }
+  .ico,.ico-grande{
+    width:68px;height:68px;border-radius:50%;flex:none;
+    background:var(--icon-bg);color:var(--icon-ink);
+    display:grid;place-items:center;
+  }
+  .ico svg,.ico-grande svg{
+    width:32px;height:32px;stroke:currentColor;fill:none;
+    stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .cap-texto{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .cap-card:last-child .cap-texto{align-items:flex-start}
+  .cap-nome{font-size:clamp(20px,3.4vw,26px);line-height:1.15;font-weight:700}
+  .cap-frase{color:var(--muted);font-size:15px;line-height:1.35}
+
+  /* ---- tela do capítulo ---- */
+  .capitulo{flex:1}
+  .cap-topo{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .voltar{
+    appearance:none;width:48px;height:48px;border-radius:50%;flex:none;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+    font-size:24px;line-height:1;cursor:pointer;
+  }
+  .voltar:hover{border-color:var(--line-strong);background:var(--card-hover)}
+  .cap-topo span{color:var(--muted);font-size:16px}
+  .cap-head{
+    display:flex;gap:20px;align-items:center;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:24px;padding:24px;
+  }
+  .ico-grande{width:76px;height:76px}
+  .ico-grande svg{width:36px;height:36px}
+  .cap-numero{margin:0 0 3px;color:var(--muted);font-size:15px}
+  .cap-head h2{margin:0;font-size:clamp(30px,5vw,42px);line-height:1.1}
+  .cap-head h2:focus{outline:none}
+  .cap-resumo{margin:8px 0 0;color:var(--muted);font-size:17px;line-height:1.5;max-width:620px}
+
+  .cap-acoes{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:12px;flex-wrap:wrap;margin:22px 2px 12px;
+  }
+  .cap-acoes p{margin:0;color:var(--muted);font-size:16px}
+  .acoes-botoes{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);
+    border-radius:999px;padding:9px 14px;min-height:42px;cursor:pointer;font-size:15px;
+  }
+  .btn:hover{background:var(--card);border-color:var(--line-strong)}
+
+  /* ---- itens e subitens minimizados; toque maximiza ---- */
+  .itens{display:flex;flex-direction:column;gap:10px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .item.nivel-1{margin-left:24px}
+  .item.nivel-2{margin-left:48px}
+  .item.aberto{background:var(--card-open);border-color:var(--line-strong)}
+  .item > button.titulo{
+    appearance:none;width:100%;border:0;background:none;color:var(--ink);
+    display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;
+    padding:16px 18px;min-height:64px;
+  }
+  .item .cod{
+    flex:none;min-width:58px;text-align:center;
+    background:var(--code-bg);color:var(--code-ink);border:1px solid var(--code-bg);
+    border-radius:999px;padding:4px 10px;font-weight:700;font-size:15px;
+  }
+  .item.nivel-1 .cod,.item.nivel-2 .cod{
+    background:transparent;color:var(--ink);border-color:#55524c;
+  }
+  .item .rotulo{flex:1;font-size:18px;font-weight:700;line-height:1.3}
+  .item.nivel-1 .rotulo{font-size:17px}
+  .item.nivel-2 .rotulo{font-size:16.5px}
+  .item .sinal{
+    flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+    display:grid;place-items:center;color:var(--muted);
+    font-size:22px;line-height:1;
+    transition:transform .18s,background .18s,color .18s,border-color .18s;
+  }
+  .item.aberto .sinal{
+    transform:rotate(45deg);background:var(--icon-bg);
+    color:var(--icon-ink);border-color:var(--icon-bg);
+  }
+  .corpo{
+    border-top:1px solid var(--line);
+    padding:16px 20px 20px 90px;
+    animation:abrir .18s ease-out;
+  }
+  .corpo p{margin:0;max-width:680px;color:var(--texto);font-size:17px;line-height:1.65}
+  .corpo .pede{font-weight:700;color:var(--ink)}
+  @keyframes abrir{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+  footer{
+    margin-top:24px;padding-top:16px;border-top:1px solid var(--line);
+    color:var(--faint);font-size:14px;line-height:1.5;
+  }
+  .nota-texto{margin:0 0 10px}
+  .copyright{
+    margin:0;text-align:center;font-size:13px;letter-spacing:.02em;
+  }
+
+  @media (max-width:560px){
+    .wrap{padding:10px 10px calc(10px + var(--safe-bottom))}
+    .painel{
+      min-height:calc(100dvh - 20px - var(--safe-bottom));
+      border-radius:24px;padding:20px 14px;
+    }
+    .home-head{padding-bottom:18px}
+    .home-head p{font-size:16px}
+    .cap-grid{gap:10px}
+    .cap-card{min-height:146px;padding:16px 10px 14px;border-radius:20px;gap:10px}
+    .cap-card:last-child{min-height:116px;padding-left:20px}
+    .ico{width:60px;height:60px}
+    .ico svg{width:28px;height:28px}
+    .cap-nome{font-size:20px}
+    .cap-frase{font-size:14px}
+    .cap-head{align-items:flex-start;padding:20px;gap:16px;border-radius:20px}
+    .ico-grande{width:62px;height:62px}
+    .ico-grande svg{width:30px;height:30px}
+    .cap-resumo{font-size:16px}
+    .item.nivel-1{margin-left:10px}
+    .item.nivel-2{margin-left:20px}
+    .item > button.titulo{gap:10px;padding:14px;min-height:60px}
+    .item .cod{min-width:50px;font-size:14px;padding:3px 8px}
+    .item .rotulo{font-size:16.5px}
+    .item.nivel-1 .rotulo,.item.nivel-2 .rotulo{font-size:16px}
+    .corpo{padding:16px 16px 18px}
+  }
+  @media (max-width:380px){
+    .cap-card{min-height:138px}
+    .ico{width:54px;height:54px}
+    .cap-nome{font-size:18.5px}
+    .cap-frase{font-size:13.5px}
+  }
+  .intro{max-width:680px;margin:18px auto 0;color:var(--texto);font-size:17px;line-height:1.6}
+  .intro strong{color:var(--ink)}
+  .fonte-acoes{display:flex;justify-content:center;gap:8px;margin-top:16px}
+  .exemplo{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .exemplo p{font-size:16px}
+  .glossario{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+  .glossario h2{margin:0 0 10px;font-size:20px}
+  .glossario dl{margin:0;display:grid;gap:10px}
+  .glossario dt{font-weight:700}
+  .glossario dd{margin:2px 0 0;color:var(--muted);font-size:16px;line-height:1.55}
+  body.fonte-maior .corpo p,body.fonte-maior .intro,body.fonte-maior .cap-resumo{font-size:19px}
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+  @media print{
+    :root{
+      --bg:#ffffff;--panel:#ffffff;--card:#ffffff;--card-hover:#ffffff;
+      --card-open:#ffffff;--line:#bbbbbb;--line-strong:#888888;
+      --ink:#111111;--texto:#222222;--muted:#444444;--faint:#555555;
+      --icon-bg:#222222;--icon-ink:#ffffff;--code-bg:#222222;--code-ink:#ffffff;
+    }
+    .wrap{max-width:none;padding:0}
+    .painel{min-height:auto;border:0;border-radius:0;padding:0}
+    .voltar,.cap-acoes{display:none!important}
+    .cap-card,.item{break-inside:avoid}
+    .corpo{display:block!important}
+    .item .sinal{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="painel">
+
+    <!-- Home limpa: título e só os ícones dos capítulos em fileiras -->
+    <section class="home" id="home" aria-labelledby="titulo-home">
+      <header class="home-head">
+        <h1 id="titulo-home">ISO 9001 <span>Interativa</span></h1>
+        <p>Abaixo, os capítulos 4 a 10. Toque em um ícone para abrir.</p>
+        <div class="fonte-acoes" aria-label="Tamanho da letra">
+          <button class="btn" id="fonteNormal" type="button">Letra normal</button>
+          <button class="btn" id="fonteMaior" type="button">Letra maior</button>
+        </div>
+      </header>
+      <nav class="cap-grid" id="grade" aria-label="Capítulos da ISO 9001"></nav>
+      <section class="glossario" aria-labelledby="glossario-titulo">
+        <h2 id="glossario-titulo">Cinco palavras que aparecem o tempo todo</h2>
+        <dl>
+          <div><dt>Processo</dt><dd>Um jeito repetido de fazer algo: entra uma coisa, acontece um trabalho, sai um resultado. Atender um pedido é um processo.</dd></div>
+          <div><dt>Requisito</dt><dd>Algo que precisa ser atendido. Pode vir do cliente, da lei ou da própria empresa.</dd></div>
+          <div><dt>Parte interessada</dt><dd>Quem afeta a empresa ou é afetado por ela: cliente, funcionário, fornecedor, governo, vizinhança.</dd></div>
+          <div><dt>Documento x registro</dt><dd>Documento é a instrução viva, que pode ser revisada. Registro é a prova do que já aconteceu e não se altera.</dd></div>
+          <div><dt>Não conformidade</dt><dd>Quando algo sai diferente do combinado. Não é só defeito no produto: um prazo perdido também conta.</dd></div>
+        </dl>
+      </section>
+    </section>
+
+    <!-- Capítulo aberto: itens e subitens minimizados -->
+    <section class="capitulo" id="capitulo" hidden aria-labelledby="cap-titulo">
+      <div class="cap-topo">
+        <button class="voltar" id="voltar" type="button" aria-label="Voltar para a home">←</button>
+        <span>ISO 9001 Interativa</span>
+      </div>
+
+      <header class="cap-head">
+        <span class="ico-grande" id="cap-icone" aria-hidden="true"></span>
+        <div>
+          <p class="cap-numero" id="cap-numero"></p>
+          <h2 id="cap-titulo" tabindex="-1"></h2>
+          <p class="cap-resumo" id="cap-resumo"></p>
+        </div>
+      </header>
+
+      <div class="cap-acoes">
+        <p>Toque em um item para maximizar.</p>
+        <div class="acoes-botoes">
+          <button class="btn" id="maximizarTudo" type="button">Maximizar tudo</button>
+          <button class="btn" id="minimizarTudo" type="button">Minimizar tudo</button>
+        </div>
+      </div>
+
+      <div class="itens" id="itens"></div>
+    </section>
+
+    <footer>
+      <p class="nota-texto" id="nota">
+        Explicações em palavras próprias, para estudo. O texto oficial da norma é pago e tem direitos autorais:
+        esta página resume o que cada item pede, sem reproduzir a norma.
+      </p>
+      <p class="copyright">© 2026 David Vieira do Amorim · <a href="https://daveledave.com.br" style="color:inherit">daveledave.com.br</a></p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+"use strict";
+
+/* Ícones em SVG desenhados à mão, um por capítulo */
+var ICONES = {
+  bussola:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
+  bandeira:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>',
+  alvo:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
+  apoio:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></svg>',
+  engrenagem:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>',
+  grafico:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg>',
+  subida:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5 9 11l4 4 8-8.5"/><path d="M15 6.5h6v6"/></svg>'
+};
+
+/* Conteúdo: capítulos, itens e subitens, em linguagem didática e sem exemplos */
+var CAPITULOS = [
+{
+  num:"4", nome:"Contexto da organização", icone:"bussola",
+  resumo:"Antes de tudo, a empresa precisa se conhecer: onde ela está, quem depende dela e o que entra no seu sistema de qualidade.",
+  itens:[
+    ["4.1","Compreender a organização e seu contexto","A empresa precisa olhar para dentro e para fora e entender o que pode ajudar ou atrapalhar o seu trabalho. Isso inclui o que acontece no mercado, nas leis, na tecnologia e também dentro da própria empresa, como sua cultura e seu desempenho. Essas questões precisam ser acompanhadas e revistas de tempos em tempos."],
+    ["4.2","Compreender necessidades e expectativas das partes interessadas","A empresa precisa saber quem são as pessoas e grupos ligados a ela e o que cada um espera dela. Quem conta aqui é quem pode afetar o trabalho da empresa ou ser afetado por ele. Essas necessidades precisam ser acompanhadas e revistas."],
+    ["4.3","Determinar o escopo do sistema de gestão da qualidade","A empresa precisa deixar claro onde o sistema de qualidade vale: quais produtos, serviços, locais e atividades estão dentro dele. Para decidir, ela considera o contexto, as partes interessadas e o que ela entrega. O escopo precisa ficar registrado e disponível, e qualquer requisito da norma que não se aplique precisa ser justificado."],
+    ["4.4","Sistema de gestão da qualidade e seus processos","A empresa precisa montar, manter e melhorar o sistema de qualidade como um conjunto de processos ligados. Para cada processo, ela precisa definir o que entra, o que sai, a ordem das atividades, quem é responsável, o que é necessário para funcionar, como ele é medido e quais riscos e oportunidades existem nele."]
+  ]
+},
+{
+  num:"5", nome:"Liderança", icone:"bandeira",
+  resumo:"A direção não pode só assinar papel: ela precisa assumir o sistema de qualidade, dar o rumo e deixar claro quem faz o quê.",
+  itens:[
+    ["5.1","Liderança e comprometimento","A direção precisa mostrar, com atitudes, que está à frente do sistema de qualidade e responde por ele."],
+    ["5.1.1","Generalidades","Pede que a direção assuma a responsabilidade pelo sistema, garanta que a política e os objetivos combinem com o rumo da empresa, junte o sistema à rotina do negócio, promova a forma de pensar por processos e por riscos, garanta recursos, comunique a importância da qualidade e apoie as pessoas para que o sistema funcione e melhore."],
+    ["5.1.2","Foco no cliente","Pede que a direção garanta que o que o cliente pede, e o que a lei pede, seja entendido e cumprido. Também pede atenção aos riscos e oportunidades que podem afetar o produto ou serviço e o esforço contínuo para aumentar a satisfação do cliente."],
+    ["5.2","Política","É o rumo da qualidade escrito de forma curta e clara, definido pela direção."],
+    ["5.2.1","Desenvolver a política da qualidade","Pede que a política combine com o propósito da empresa, sirva de base para os objetivos, inclua o compromisso de cumprir os requisitos e de melhorar sempre."],
+    ["5.2.2","Comunicar a política da qualidade","Pede que a política fique registrada, seja conhecida e entendida dentro da empresa e esteja disponível para as partes interessadas quando for o caso."],
+    ["5.3","Papéis, responsabilidades e autoridades","A direção precisa deixar claro quem faz o quê e quem pode decidir o quê. Isso vale também para garantir que o sistema siga a norma, que os processos entreguem o esperado, que o desempenho seja relatado à direção, que o foco no cliente seja promovido e que mudanças não quebrem o sistema."]
+  ]
+},
+{
+  num:"6", nome:"Planejamento", icone:"alvo",
+  resumo:"Pensar antes de fazer: o que pode dar errado, o que pode dar certo, quais são as metas e como mudar sem bagunçar tudo.",
+  itens:[
+    ["6.1","Ações para abordar riscos e oportunidades","Ao planejar, a empresa precisa pensar no que pode atrapalhar ou ajudar, para prevenir problemas e aproveitar chances."],
+    ["6.1.1","Determinar riscos e oportunidades","Pede que, ao planejar o sistema, a empresa considere seu contexto e suas partes interessadas para decidir quais riscos e oportunidades precisam ser tratados, de modo a garantir o resultado, aumentar efeitos bons, prevenir efeitos ruins e melhorar."],
+    ["6.1.2","Planejar as ações","Pede que a empresa planeje o que vai fazer diante desses riscos e oportunidades, como vai colocar isso nos processos e como vai verificar se as ações funcionaram. O esforço precisa ser proporcional ao impacto possível."],
+    ["6.2","Objetivos da qualidade e planejamento para alcançá-los","As metas da qualidade precisam existir, ser claras e ter plano para sair do papel."],
+    ["6.2.1","Estabelecer os objetivos","Pede que os objetivos combinem com a política, possam ser medidos, considerem os requisitos aplicáveis, tenham relação com a conformidade do produto ou serviço e com a satisfação do cliente, sejam acompanhados, comunicados e atualizados quando necessário. Eles precisam ficar registrados."],
+    ["6.2.2","Planejar como alcançar","Pede que, para cada objetivo, a empresa defina o que será feito, quais recursos serão usados, quem é responsável, qual é o prazo e como o resultado será avaliado."],
+    ["6.3","Planejamento de mudanças","Quando a empresa decide mudar o sistema de qualidade, a mudança precisa ser planejada. Ela deve considerar o motivo e as consequências, a integridade do sistema, os recursos disponíveis e a divisão de responsabilidades."]
+  ]
+},
+{
+  num:"7", nome:"Apoio", icone:"apoio",
+  resumo:"Nada funciona sem suporte: pessoas, estrutura, ambiente, equipamentos de medição, conhecimento, comunicação e documentos sob controle.",
+  itens:[
+    ["7.1","Recursos","A empresa precisa providenciar o que o sistema precisa para funcionar e melhorar."],
+    ["7.1.1","Generalidades","Pede que a empresa defina e forneça os recursos necessários, considerando o que já tem dentro de casa e o que precisa buscar fora."],
+    ["7.1.2","Pessoas","Pede que a empresa tenha pessoas suficientes e adequadas para operar os processos e controlar o trabalho."],
+    ["7.1.3","Infraestrutura","Pede que a empresa defina, forneça e mantenha a estrutura necessária para o trabalho sair conforme o esperado, como instalações, equipamentos, transporte e tecnologia da informação."],
+    ["7.1.4","Ambiente para a operação dos processos","Pede que a empresa defina, forneça e mantenha um ambiente de trabalho adequado, considerando fatores físicos, sociais e psicológicos que podem afetar a qualidade do que é entregue."],
+    ["7.1.5","Recursos de monitoramento e medição","Quando é preciso medir ou verificar algo para confiar no resultado, o recurso usado precisa ser adequado e estar em condições de uso. É aqui que entra a calibração."],
+    ["7.1.5.1","Generalidades","Pede que os recursos de medição sejam adequados ao tipo de medição feita e sejam mantidos para continuar confiáveis. A empresa precisa guardar registro que comprove essa adequação."],
+    ["7.1.5.2","Rastreabilidade de medição","Quando a confiança na medição é essencial, ou quando é exigência, o equipamento precisa passar por calibração ou verificação em prazos definidos, ou antes do uso, com base em padrões reconhecidos. Ele precisa estar identificado, protegido contra ajustes indevidos e danos, e se algo for encontrado fora do padrão, a empresa precisa avaliar o impacto nas medições já feitas."],
+    ["7.1.6","Conhecimento organizacional","A empresa precisa definir o conhecimento necessário para o trabalho, mantê-lo disponível e atualizado. Ao lidar com mudanças e novas necessidades, ela precisa considerar o que já sabe e como vai adquirir ou acessar o conhecimento que falta."],
+    ["7.2","Competência","A empresa precisa definir a competência necessária de quem faz trabalho que afeta a qualidade, garantir que as pessoas tenham essa competência com base em formação, treinamento ou experiência, e agir quando houver falta, como treinar, contratar ou redistribuir tarefas. É preciso guardar registro que comprove a competência."],
+    ["7.3","Conscientização","As pessoas precisam conhecer a política da qualidade, os objetivos ligados ao seu trabalho, a importância da sua contribuição para o sistema e as consequências de não seguir os requisitos."],
+    ["7.4","Comunicação","A empresa precisa definir o que comunicar, quando, com quem, como e quem comunica, tanto dentro quanto fora dela, no que diz respeito ao sistema de qualidade."],
+    ["7.5","Informação documentada","Documentos e registros do sistema precisam existir na medida necessária e estar sob controle."],
+    ["7.5.1","Generalidades","Pede que o sistema inclua a informação documentada exigida pela norma e também aquela que a empresa julgar necessária para o sistema funcionar bem."],
+    ["7.5.2","Criação e atualização","Ao criar ou atualizar documentos, a empresa precisa cuidar da identificação, do formato e do meio usado, e garantir revisão e aprovação adequadas antes do uso."],
+    ["7.5.3","Controle de informação documentada","Pede que a informação documentada esteja disponível onde e quando for necessária, protegida contra uso indevido ou perda, com controle de distribuição, acesso, armazenamento, mudanças, tempo de guarda e descarte. Documento de origem externa que a empresa usa também precisa ser identificado e controlado."]
+  ]
+},
+{
+  num:"8", nome:"Operação", icone:"engrenagem",
+  resumo:"É o fazer: planejar o trabalho, entender o pedido, projetar, comprar de fora, produzir ou prestar o serviço, liberar e tratar o que sair errado.",
+  itens:[
+    ["8.1","Planejamento e controle operacionais","A empresa precisa planejar, executar e controlar o que é necessário para entregar o produto ou serviço conforme o esperado. Isso inclui definir requisitos, critérios de aceitação, recursos, controles e registros que comprovem que o trabalho foi feito como planejado. Mudanças precisam ser controladas e consequências de mudanças não intencionais precisam ser tratadas."],
+    ["8.2","Requisitos para produtos e serviços","Antes de aceitar um compromisso com o cliente, a empresa precisa entender bem o que está sendo pedido."],
+    ["8.2.1","Comunicação com o cliente","Pede que a comunicação com o cliente cubra informações sobre o produto ou serviço, pedidos e suas mudanças, opiniões e reclamações, o cuidado com bens do cliente e, quando for o caso, ações de emergência."],
+    ["8.2.2","Determinação dos requisitos","Pede que a empresa defina o que o produto ou serviço precisa atender, incluindo exigências de lei e da própria empresa, e confirme que consegue cumprir o que está oferecendo."],
+    ["8.2.3","Análise crítica dos requisitos","Antes de se comprometer, a empresa precisa conferir se consegue atender ao pedido: o que o cliente especificou, o que não foi dito mas é necessário, o que a empresa definiu, exigências legais e diferenças em relação a pedidos anteriores. Se algo mudar, os documentos precisam ser ajustados e as pessoas avisadas. Registros dessa conferência precisam ser guardados."],
+    ["8.2.4","Mudanças nos requisitos","Quando o requisito muda, a informação documentada precisa ser atualizada e as pessoas envolvidas precisam saber da mudança."],
+    ["8.3","Projeto e desenvolvimento de produtos e serviços","Quando a empresa cria ou desenvolve algo novo, esse trabalho precisa ser planejado e controlado do início ao fim."],
+    ["8.3.1","Generalidades","Pede que a empresa estabeleça e mantenha um processo de projeto e desenvolvimento adequado para garantir que o resultado atenda ao que se espera."],
+    ["8.3.2","Planejamento do projeto e desenvolvimento","Pede que o planejamento considere as etapas, as revisões, as verificações e validações, as responsabilidades, os recursos, as interfaces entre as pessoas envolvidas, a participação de clientes e usuários quando for o caso, e a informação documentada necessária."],
+    ["8.3.3","Entradas de projeto e desenvolvimento","Pede que a empresa defina o que o projeto precisa atender: requisitos de funcionamento e desempenho, informações de projetos anteriores, exigências legais, normas e códigos aplicáveis e consequências possíveis de falhas. Entradas incompletas ou conflitantes precisam ser resolvidas, e tudo precisa ficar registrado."],
+    ["8.3.4","Controles de projeto e desenvolvimento","Pede que o resultado esperado seja definido, que revisões sejam feitas, que se verifique se a saída atende às entradas, que se valide se o produto ou serviço atende ao uso pretendido e que ações sejam tomadas diante de problemas encontrados. Registros desses controles precisam ser guardados."],
+    ["8.3.5","Saídas de projeto e desenvolvimento","Pede que as saídas atendam às entradas, sejam adequadas para as etapas seguintes, incluam ou indiquem critérios de aceitação e definam as características essenciais para o uso seguro e correto. Tudo precisa ficar registrado."],
+    ["8.3.6","Mudanças de projeto e desenvolvimento","Mudanças feitas durante ou depois do projeto precisam ser identificadas, revisadas e controladas, para não prejudicar o atendimento aos requisitos. Registros das mudanças, das revisões e das ações tomadas precisam ser guardados."],
+    ["8.4","Controle de processos, produtos e serviços providos externamente","O que a empresa compra ou contrata de fora continua sendo responsabilidade dela perante o cliente."],
+    ["8.4.1","Generalidades","Pede que a empresa controle o que vem de fornecedores externos, defina critérios para escolher, avaliar, acompanhar o desempenho e reavaliar esses fornecedores, e guarde registros disso."],
+    ["8.4.2","Tipo e extensão do controle","Pede que o controle sobre o fornecedor seja proporcional ao impacto do que ele entrega. A empresa precisa definir os controles que aplica ao fornecedor e ao que ele entrega, considerando também o efeito sobre a capacidade de atender ao cliente."],
+    ["8.4.3","Informação para provedores externos","Pede que a empresa comunique ao fornecedor, com clareza, o que espera: processos, produtos e serviços a fornecer, aprovações necessárias, competência das pessoas, como eles devem interagir com a empresa, como o desempenho será controlado e acompanhado, e atividades de verificação que a empresa ou o cliente pretendem fazer no fornecedor."],
+    ["8.5","Produção e provisão de serviço","É a execução do trabalho em si, sob condições controladas, do começo à entrega e além dela."],
+    ["8.5.1","Controle de produção e de provisão de serviço","Pede que o trabalho seja feito sob condições controladas: informação documentada disponível sobre o que fazer e o resultado esperado, recursos de medição adequados, uso de estrutura e ambiente apropriados, pessoas competentes, validação quando o resultado não pode ser verificado depois, ações para evitar erro humano e liberação, entrega e pós-entrega controladas."],
+    ["8.5.2","Identificação e rastreabilidade","Quando necessário, a empresa precisa identificar o que está sendo produzido ou entregue e acompanhar sua situação ao longo do processo. Se a rastreabilidade for exigida, ela precisa controlar a identificação única e guardar os registros."],
+    ["8.5.3","Propriedade pertencente a clientes ou provedores externos","Bens do cliente ou de fornecedor que estejam sob cuidado da empresa precisam ser identificados, verificados, protegidos e salvaguardados. Se algo for perdido, danificado ou considerado inadequado, o dono precisa ser avisado e o fato registrado."],
+    ["8.5.4","Preservação","Durante o trabalho e a entrega, a empresa precisa preservar o produto ou serviço para manter sua conformidade, considerando identificação, manuseio, embalagem, armazenamento, transporte e proteção."],
+    ["8.5.5","Atividades pós-entrega","Depois da entrega, a empresa precisa cumprir o que foi combinado e o que a lei exige, considerando a natureza do produto ou serviço, seu uso, vida útil, opiniões do cliente e exigências legais."],
+    ["8.5.6","Controle de mudanças","Mudanças na produção ou na prestação do serviço precisam ser revisadas e controladas para manter a conformidade, com registros das mudanças, de quem autorizou e das ações tomadas."],
+    ["8.6","Liberação de produtos e serviços","Antes de entregar, a empresa precisa verificar se o produto ou serviço atende aos critérios definidos. A entrega só deve acontecer depois dessa verificação, salvo aprovação de autoridade competente ou do cliente. Registros precisam mostrar quem autorizou a liberação e a evidência de conformidade."],
+    ["8.7","Controle de saídas não conformes","O que sair fora do esperado precisa ser identificado e controlado para não ser entregue por engano. A empresa deve corrigir, separar, conter, devolver, suspender o fornecimento, avisar o cliente ou obter autorização para uso como está, conforme o caso. Registros precisam descrever o problema, as ações tomadas e quem decidiu."]
+  ]
+},
+{
+  num:"9", nome:"Avaliação de desempenho", icone:"grafico",
+  resumo:"Medir, conferir e olhar para o sistema com honestidade: o cliente está satisfeito, a auditoria interna funciona e a direção analisa o todo.",
+  itens:[
+    ["9.1","Monitoramento, medição, análise e avaliação","A empresa precisa acompanhar se o sistema está dando resultado, com dados e não com impressão."],
+    ["9.1.1","Generalidades","Pede que a empresa defina o que precisa ser monitorado e medido, com quais métodos, quando medir e quando analisar os resultados. Registros precisam comprovar os resultados dessa avaliação."],
+    ["9.1.2","Satisfação do cliente","Pede que a empresa acompanhe como o cliente percebe se suas necessidades e expectativas foram atendidas, defina métodos para obter e usar essa informação e guarde o que for aprendido."],
+    ["9.1.3","Análise e avaliação","Pede que os dados do monitoramento sejam analisados para avaliar a conformidade do produto ou serviço, a satisfação do cliente, o desempenho do sistema, se o planejamento foi cumprido, se as ações sobre riscos e oportunidades funcionaram, o desempenho de fornecedores externos e a necessidade de melhorias."],
+    ["9.2","Auditoria interna","A empresa precisa auditar o próprio sistema em intervalos planejados, para saber se ele segue o que foi planejado e a norma, e se está funcionando de verdade."],
+    ["9.2.1","Generalidades","Pede que auditorias internas sejam realizadas para verificar se o sistema atende aos requisitos da própria empresa e da norma e se está implementado e mantido de forma eficaz."],
+    ["9.2.2","Programa de auditoria interna","Pede que a empresa planeje um programa de auditorias considerando a importância dos processos, mudanças e resultados anteriores, defina critérios e escopo, escolha auditores de forma imparcial, garanta que os resultados cheguem à gestão responsável, tome correções e ações corretivas sem demora indevida e guarde registros."],
+    ["9.3","Análise crítica pela direção","Em intervalos planejados, a direção precisa olhar para o sistema inteiro e decidir sobre ele."],
+    ["9.3.1","Generalidades","Pede que a direção analise criticamente o sistema para garantir que ele continue adequado, suficiente, eficaz e alinhado ao rumo da empresa."],
+    ["9.3.2","Entradas de análise crítica pela direção","Pede que essa análise considere, entre outros pontos, a situação de ações anteriores, mudanças internas e externas, satisfação do cliente, cumprimento de objetivos, desempenho de processos e conformidade, não conformidades e ações corretivas, resultados de monitoramento e auditorias, desempenho de fornecedores, suficiência de recursos, eficácia das ações sobre riscos e oportunidades e chances de melhoria."],
+    ["9.3.3","Saídas de análise crítica pela direção","Pede que a análise resulte em decisões e ações sobre oportunidades de melhoria, mudanças necessárias no sistema e necessidade de recursos. Registros precisam comprovar que a análise foi feita."]
+  ]
+},
+{
+  num:"10", nome:"Melhoria", icone:"subida",
+  resumo:"Errar não é o problema: o problema é repetir o erro. Aqui a norma pede reação, causa raiz e melhora contínua.",
+  itens:[
+    ["10.1","Generalidades","A empresa precisa identificar e escolher oportunidades de melhoria e agir sobre elas, para atender aos requisitos do cliente e aumentar sua satisfação. Isso inclui melhorar produtos e serviços, corrigir e prevenir efeitos indesejados e melhorar o desempenho do sistema."],
+    ["10.2","Não conformidade e ação corretiva","Quando algo sai errado, inclusive por reclamação, a empresa precisa reagir, controlar e corrigir o problema e lidar com as consequências. Depois, precisa avaliar a necessidade de ação para eliminar a causa, para que o problema não se repita nem aconteça em outro lugar, implementar o que foi decidido, verificar se funcionou e atualizar riscos, oportunidades e o próprio sistema quando necessário. Registros precisam mostrar o problema, as ações e os resultados."],
+    ["10.3","Melhoria contínua","A empresa precisa melhorar continuamente a adequação, a suficiência e a eficácia do sistema, considerando os resultados de análises, avaliações e da análise crítica da direção para decidir se existem necessidades ou oportunidades a tratar."]
+  ]
+}
+];
+
+
+/* Um exemplo geral por capítulo, para quem nunca viu a norma */
+var EXEMPLOS = {
+  "4":"Pense numa padaria: o contexto é o bairro, o preço da farinha, a lei sanitária e a concorrência da esquina. As partes interessadas são o cliente, o padeiro, o fornecedor e a vigilância. O escopo é dizer: nosso sistema vale para a produção e a venda dos pães desta loja.",
+  "5":"Na mesma padaria, liderança não é o dono só assinar um papel na parede. É ele aparecer, decidir o rumo — por exemplo, pão sempre fresco às 6h — e deixar claro quem abre a loja, quem assa e quem pode resolver um problema com o cliente.",
+  "6":"Planejar é pensar antes: e se faltar farinha na sexta? E se abrir um mercado ao lado, é risco ou chance de vender mais? A meta pode ser reduzir o pão que sobra no fim do dia de 10% para 5%, com responsável e prazo.",
+  "7":"Apoio é tudo o que sustenta o trabalho: padeiro treinado, forno mantido, balança conferida, receita escrita e atualizada. Sem isso, a boa intenção do capítulo anterior não vira pão bom todo dia.",
+  "8":"Operação é o fazer: receber o pedido de um bolo de aniversário, conferir se dá para entregar no sábado, comprar os ingredientes de um fornecedor confiável, assar do jeito combinado, conferir antes de entregar e, se algo sair errado, não entregar por engano.",
+  "9":"Avaliar é conferir com dados: quantos clientes reclamaram, quantos bolos atrasaram, a meta de sobra foi cumprida? A auditoria interna é alguém da própria casa conferindo se o combinado está sendo seguido. A direção olha esse conjunto e decide.",
+  "10":"Se o bolo atrasou porque o pedido foi anotado errado, corrigir só aquele bolo não basta. Melhoria é achar a causa — anotação sem conferir com o cliente — mudar o jeito de anotar e verificar se o atraso parou de se repetir."
+};
+
+/* Frase curta de cada cartão da home, em linguagem simples */
+var SUBTITULOS = {
+  "4":"Onde a empresa está e quem importa",
+  "5":"Direção presente, papéis claros",
+  "6":"Riscos, oportunidades e objetivos",
+  "7":"Pessoas, recursos e documentos",
+  "8":"Do pedido à entrega",
+  "9":"Medir, auditar e analisar",
+  "10":"Corrigir a causa e melhorar"
+};
+
+var grade = document.getElementById("grade");
+var home = document.getElementById("home");
+var telaCapitulo = document.getElementById("capitulo");
+var nota = document.getElementById("nota");
+var capIcone = document.getElementById("cap-icone");
+var capNumero = document.getElementById("cap-numero");
+var capTitulo = document.getElementById("cap-titulo");
+var capResumo = document.getElementById("cap-resumo");
+var listaItens = document.getElementById("itens");
+var capituloAtual = null;
+var focoPendente = null;
+
+function nivelDe(codigo){
+  return codigo.split(".").length - 2; /* 4.1 -> 0, 5.1.1 -> 1, 7.1.5.2 -> 2 */
+}
+
+/* Home: um cartão com ícone por capítulo, em fileiras */
+CAPITULOS.forEach(function(cap){
+  var card = document.createElement("button");
+  card.type = "button";
+  card.className = "cap-card";
+  card.dataset.cap = cap.num;
+  card.setAttribute("aria-label", "Abrir o capítulo " + cap.num + ", " + cap.nome);
+  card.innerHTML =
+    '<span class="ico">' + ICONES[cap.icone] + '</span>' +
+    '<span class="cap-texto">' +
+      '<span class="cap-nome">' + cap.num + ' · ' + cap.nome + '</span>' +
+      '<span class="cap-frase">' + SUBTITULOS[cap.num] + '</span>' +
+    '</span>';
+  card.addEventListener("click", function(){
+    focoPendente = "capitulo";
+    if (location.hash === "#cap-" + cap.num) {
+      abrirCapitulo(cap);
+    } else {
+      location.hash = "cap-" + cap.num;
+    }
+  });
+  grade.appendChild(card);
+});
+
+function definirItem(art, aberto){
+  art.classList.toggle("aberto", aberto);
+  art.querySelector("button.titulo").setAttribute("aria-expanded", aberto ? "true" : "false");
+  art.querySelector(".corpo").hidden = !aberto;
+}
+
+/* Itens e subitens entram minimizados; o toque maximiza a explicação */
+function renderizarItens(cap){
+  listaItens.innerHTML = "";
+  cap.itens.forEach(function(it){
+    var codigo = it[0], titulo = it[1], texto = it[2];
+    var idBase = "item-" + codigo.replace(/\./g, "-");
+
+    var art = document.createElement("article");
+    art.className = "item nivel-" + nivelDe(codigo);
+
+    var botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "titulo";
+    botao.id = idBase;
+    botao.setAttribute("aria-expanded", "false");
+    botao.setAttribute("aria-controls", idBase + "-corpo");
+    botao.innerHTML =
+      '<span class="cod">' + codigo + '</span>' +
+      '<span class="rotulo">' + titulo + '</span>' +
+      '<span class="sinal" aria-hidden="true">+</span>';
+    botao.addEventListener("click", function(){
+      definirItem(art, !art.classList.contains("aberto"));
+    });
+
+    var corpo = document.createElement("div");
+    corpo.className = "corpo";
+    corpo.id = idBase + "-corpo";
+    corpo.setAttribute("role", "region");
+    corpo.setAttribute("aria-labelledby", idBase);
+    corpo.hidden = true;
+    corpo.innerHTML = '<p><span class="pede">O que pede:</span> ' + texto + '</p>';
+
+    art.appendChild(botao);
+    art.appendChild(corpo);
+    listaItens.appendChild(art);
+  });
+  if (EXEMPLOS[cap.num]) {
+    var caixa = document.createElement("div");
+    caixa.className = "exemplo";
+    caixa.innerHTML = '<p><span class="pede">Exemplo do dia a dia:</span> ' + EXEMPLOS[cap.num] + '</p>';
+    listaItens.appendChild(caixa);
+  }
+}
+
+function abrirCapitulo(cap){
+  capituloAtual = cap;
+  capIcone.innerHTML = ICONES[cap.icone];
+  capNumero.textContent = "Capítulo " + cap.num + " · requisitos da ISO 9001";
+  capTitulo.textContent = cap.nome;
+  capResumo.textContent = cap.resumo;
+  renderizarItens(cap);
+  home.hidden = true;
+  telaCapitulo.hidden = false;
+  document.title = cap.num + " · " + cap.nome + " | ISO 9001 Interativa";
+  window.scrollTo(0, 0);
+  if (focoPendente === "capitulo") {
+    capTitulo.focus({preventScroll:true});
+    focoPendente = null;
+  }
+}
+
+function mostrarHome(){
+  capituloAtual = null;
+  telaCapitulo.hidden = true;
+  home.hidden = false;
+  document.title = "ISO 9001 Interativa — a norma em linguagem simples";
+  window.scrollTo(0, 0);
+  if (focoPendente && focoPendente.indexOf("home-") === 0) {
+    var card = grade.querySelector('[data-cap="' + focoPendente.slice(5) + '"]');
+    if (card) card.focus({preventScroll:true});
+    focoPendente = null;
+  }
+}
+
+function rota(){
+  var achado = location.hash.match(/^#cap-(\d+)$/);
+  var cap = null;
+  if (achado) {
+    cap = CAPITULOS.filter(function(c){ return c.num === achado[1]; })[0] || null;
+  }
+  if (cap) {
+    abrirCapitulo(cap);
+  } else {
+    mostrarHome();
+  }
+}
+
+document.getElementById("voltar").addEventListener("click", function(){
+  focoPendente = "home-" + (capituloAtual ? capituloAtual.num : "4");
+  location.hash = "inicio";
+});
+document.getElementById("maximizarTudo").addEventListener("click", function(){
+  listaItens.querySelectorAll(".item").forEach(function(art){ definirItem(art, true); });
+});
+document.getElementById("minimizarTudo").addEventListener("click", function(){
+  listaItens.querySelectorAll(".item").forEach(function(art){ definirItem(art, false); });
+});
+
+document.getElementById("fonteMaior").addEventListener("click", function(){ document.body.classList.add("fonte-maior"); try{localStorage.setItem("iso-fonte","maior");}catch(e){} });
+document.getElementById("fonteNormal").addEventListener("click", function(){ document.body.classList.remove("fonte-maior"); try{localStorage.setItem("iso-fonte","normal");}catch(e){} });
+try{ if(localStorage.getItem("iso-fonte")==="maior") document.body.classList.add("fonte-maior"); }catch(e){}
+window.addEventListener("hashchange", rota);
+rota();
+</script>
+</body>
+</html>
